@@ -1,0 +1,315 @@
+/* landing.css */
+
+.landing {
+  background: var(--navy-950);
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  position: relative;
+}
+
+/* Top nav bar */
+.landing__nav {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-5) var(--space-10);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  backdrop-filter: blur(10px);
+}
+
+.landing__logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.landing__logo-mark {
+  width: 36px;
+  height: 36px;
+  background: var(--electric);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: -0.5px;
+  color: var(--white);
+  box-shadow: 0 0 20px var(--electric-glow);
+}
+
+.landing__logo-name {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  color: var(--white);
+}
+
+.landing__nav-link {
+  font-size: 14px;
+  color: var(--slate-300);
+  background: none;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.landing__nav-link:hover {
+  color: var(--white);
+}
+
+/* Main hero */
+.landing__hero {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-16) var(--space-6);
+  gap: var(--space-8);
+}
+
+.landing__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: rgba(37, 99, 255, 0.12);
+  border: 1px solid rgba(37, 99, 255, 0.3);
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--electric-light);
+  letter-spacing: 0.3px;
+  animation: fadeUp 0.5s ease both;
+}
+
+.landing__eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--electric-light);
+  border-radius: 50%;
+  position: relative;
+}
+
+.landing__eyebrow-dot::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  background: var(--electric-light);
+  border-radius: 50%;
+  animation: pulse-ring 1.5s ease infinite;
+}
+
+.landing__headline {
+  font-family: var(--font-display);
+  font-size: clamp(42px, 7vw, 72px);
+  line-height: 1.08;
+  letter-spacing: -1px;
+  color: var(--white);
+  max-width: 720px;
+  animation: fadeUp 0.55s ease both;
+  animation-delay: 0.1s;
+}
+
+.landing__headline em {
+  font-style: italic;
+  color: var(--teal);
+}
+
+.landing__sub {
+  font-size: 18px;
+  font-weight: 300;
+  color: var(--slate-300);
+  max-width: 480px;
+  line-height: 1.7;
+  animation: fadeUp 0.6s ease both;
+  animation-delay: 0.2s;
+}
+
+/* Time + CTA cluster */
+.landing__cta-cluster {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  animation: fadeUp 0.6s ease both;
+  animation-delay: 0.3s;
+}
+
+.landing__time-hint {
+  font-size: 13px;
+  color: var(--slate-400);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.landing__time-hint svg {
+  color: var(--amber);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  background: var(--electric);
+  color: var(--white);
+  padding: 16px 36px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  transition: all 0.25s ease;
+  box-shadow: 0 8px 32px rgba(37, 99, 255, 0.4);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%);
+  border-radius: inherit;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 40px rgba(37, 99, 255, 0.55);
+  background: var(--electric-light);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-arrow {
+  transition: transform 0.2s;
+}
+
+.btn-primary:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+/* Progress steps preview */
+.landing__steps {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  animation: fadeUp 0.65s ease both;
+  animation-delay: 0.4s;
+}
+
+.landing__step-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.landing__step-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--navy-700);
+  border: 1px solid rgba(255,255,255,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--slate-400);
+  transition: all 0.3s;
+}
+
+.landing__step-dot.active {
+  background: var(--electric);
+  border-color: var(--electric);
+  color: var(--white);
+  box-shadow: 0 0 12px var(--electric-glow);
+}
+
+.landing__step-label {
+  font-size: 12px;
+  color: var(--slate-400);
+  white-space: nowrap;
+}
+
+.landing__step-connector {
+  width: 32px;
+  height: 1px;
+  background: rgba(255,255,255,0.1);
+  margin: 0 4px;
+}
+
+/* Badges */
+.landing__badges {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  justify-content: center;
+  animation: fadeUp 0.7s ease both;
+  animation-delay: 0.5s;
+}
+
+.landing__badge {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  font-size: 12px;
+  color: var(--slate-300);
+}
+
+.landing__badge svg {
+  color: var(--teal);
+}
+
+/* Background orbs */
+.landing__orb-1 {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, var(--electric) 0%, transparent 70%);
+  top: -200px;
+  right: -150px;
+}
+
+.landing__orb-2 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, var(--teal) 0%, transparent 70%);
+  bottom: -100px;
+  left: -100px;
+  animation-delay: 4s;
+}
+
+/* Grid line decoration */
+.landing__grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image: 
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+}
+
+/* Footer */
+.landing__footer {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: var(--space-6);
+  font-size: 12px;
+  color: var(--slate-400);
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
